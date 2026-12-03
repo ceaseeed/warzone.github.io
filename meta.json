@@ -1,0 +1,9 @@
+{
+  "actualizado": "2026-12-02",
+  "nota": "Datos de ejemplo. Sustitúyelos por el meta real y revisa la fuente antes de publicar.",
+  "armas": [
+    { "nombre": "Arma de ejemplo 1", "tipo": "Subfusil", "rol": "Corto alcance", "accesorios": ["Cañón", "Empuñadura", "Cargador", "Mira", "Culata"] },
+    { "nombre": "Arma de ejemplo 2", "tipo": "Fusil de asalto", "rol": "Media distancia", "accesorios": ["Cañón", "Láser", "Cargador", "Mira", "Culata"] },
+    { "nombre": "Arma de ejemplo 3", "tipo": "Francotirador", "rol": "Larga distancia", "accesorios": ["Cañón", "Mira", "Cargador", "Culata", "Empuñadura"] }
+  ]
+}
