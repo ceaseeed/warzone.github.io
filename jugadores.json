@@ -1,0 +1,16 @@
+[
+  {
+    "nombre": "Jugador de ejemplo 1",
+    "equipo": "Equipo",
+    "rol": "Entry",
+    "redes": { "Twitter/X": "", "YouTube": "", "Twitch": "" },
+    "clase": { "arma": "Arma de ejemplo 1", "accesorios": ["Cañón", "Empuñadura", "Cargador", "Mira", "Culata"] }
+  },
+  {
+    "nombre": "Jugador de ejemplo 2",
+    "equipo": "Equipo",
+    "rol": "Soporte",
+    "redes": { "Twitter/X": "", "YouTube": "", "Twitch": "" },
+    "clase": { "arma": "Arma de ejemplo 2", "accesorios": ["Cañón", "Láser", "Cargador", "Mira", "Culata"] }
+  }
+]
