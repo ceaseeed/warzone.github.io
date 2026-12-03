@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warzone Competitivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap">
+<style>
+:root{--bg:#1a2026;--panel:#232b33;--line:#35414b;--text:#e8e4d8;--muted:#9aa5ae;--accent:#e0a93b;--discord:#5865f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Barlow,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-decoration:none}
+nav{display:flex;gap:16px}
+nav a{text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--discord);color:#fff;text-decoration:none;font-weight:500;padding:9px 18px;border-radius:6px}
+.btn:hover{filter:brightness(1.1)}
+.hero{padding:56px 16px 40px;max-width:900px;margin:0 auto}
+.hero h1{font:700 clamp(40px,9vw,84px)/.95 'Barlow Condensed',sans-serif;margin:0 0 16px;text-transform:uppercase}
+.hero p{color:var(--muted);max-width:52ch;margin:0 0 24px}
+main{max-width:900px;margin:0 auto;padding:0 16px 48px}
+section{padding-top:40px}
+h2{font:700 30px 'Barlow Condensed',sans-serif;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:14px 16px}
+.card h3{margin:0;font:700 20px 'Barlow Condensed',sans-serif}
+.card .tag{color:var(--muted);font-size:14px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:2px 8px;font-size:13px}
+.links{display:flex;gap:12px;margin-top:10px;font-size:14px}
+.empty{color:var(--muted)}
+.news{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.news time{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">WARZONE COMPETITIVO</a>
+  <nav><a href="#meta">Meta</a><a href="#jugadores">Jugadores</a><a href="#noticias">Noticias</a></nav>
+  <a class="btn" href="https://discord.gg/Hq2Cnyc4X4" target="_blank" rel="noopener">Unirse a Discord</a>
+</header>
+
+<div class="hero">
+  <h1>El meta y los jugadores que lo definen</h1>
+  <p>Armas, clases de los jugadores competitivos y las últimas noticias de Warzone, en un solo lugar.</p>
+  <a class="btn" href="https://discord.gg/Hq2Cnyc4X4" target="_blank" rel="noopener">Unirse al servidor</a>
+</div>
+
+<main>
+  <section id="meta">
+    <h2>Meta actual</h2>
+    <p class="sub" id="meta-fecha"></p>
+    <div class="grid" id="meta-lista"></div>
+  </section>
+  <section id="jugadores">
+    <h2>Jugadores competitivos</h2>
+    <p class="sub">Perfil y clase principal de cada jugador.</p>
+    <div class="grid" id="jugadores-lista"></div>
+  </section>
+  <section id="noticias">
+    <h2>Noticias</h2>
+    <ul class="news" id="noticias-lista"></ul>
+  </section>
+</main>
+
+<footer>Sitio de fans, no afiliado a Activision. Warzone y Call of Duty son marcas de sus propietarios.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : '';
+const chips = a => '<ul class="chips">' + (a || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+
+async function load(file) {
+  const r = await fetch(file, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(file);
+  return r.json();
+}
+function fail(id, file) {
+  $(id).innerHTML = '<p class="empty">No se pudo cargar ' + file + '. Comprueba que el archivo existe y que su formato JSON es correcto.</p>';
+}
+
+load('meta.json').then(d => {
+  $('meta-fecha').textContent = d.actualizado ? 'Última actualización: ' + d.actualizado : '';
+  $('meta-lista').innerHTML = d.armas.map(a =>
+    '<article class="card"><h3>' + esc(a.nombre) + '</h3><p class="tag">' + esc(a.tipo) + ' · ' + esc(a.rol) + '</p>' + chips(a.accesorios) + '</article>'
+  ).join('');
+}).catch(() => fail('meta-lista', 'meta.json'));
+
+load('jugadores.json').then(list => {
+  $('jugadores-lista').innerHTML = list.map(p => {
+    const links = Object.entries(p.redes || {}).filter(([, u]) => safeUrl(u))
+      .map(([n, u]) => '<a href="' + esc(safeUrl(u)) + '" target="_blank" rel="noopener">' + esc(n) + '</a>').join('');
+    return '<article class="card"><h3>' + esc(p.nombre) + '</h3><p class="tag">' + esc(p.equipo) + ' · ' + esc(p.rol) + '</p>' +
+      '<strong>' + esc(p.clase && p.clase.arma) + '</strong>' + chips(p.clase && p.clase.accesorios) +
+      (links ? '<div class="links">' + links + '</div>' : '') + '</article>';
+  }).join('');
+}).catch(() => fail('jugadores-lista', 'jugadores.json'));
+
+load('noticias.json').then(list => {
+  $('noticias-lista').innerHTML = list.map(n => {
+    const url = safeUrl(n.enlace);
+    const t = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(n.titulo) + '</a>' : esc(n.titulo);
+    return '<li class="card"><time>' + esc(n.fecha) + '</time><h3>' + t + '</h3><p>' + esc(n.resumen) + '</p></li>';
+  }).join('');
+}).catch(() => fail('noticias-lista', 'noticias.json'));
+</script>
+</body>
+</html>
